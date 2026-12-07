@@ -1,0 +1,51 @@
+-- SAB RNG Auto Code Redeemer
+-- Roblox Studio / authorized game testing
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local Codes = {
+    "RELEASE",
+    "UPDATE",
+    "FREEPOTION",
+    "THANKS",
+}
+
+local redeemed = {}
+local running = true
+
+local function redeemCode(code)
+    if redeemed[code] then
+        return
+    end
+
+    local success, result = pcall(function()
+        -- Replace with the game's documented redemption interface.
+        -- Never assume an undocumented remote or bypass game security.
+        local redeemEvent = game.ReplicatedStorage:
+            FindFirstChild("RedeemCode")
+
+        if redeemEvent and redeemEvent:IsA("RemoteEvent") then
+            redeemEvent:FireServer(code)
+            return true
+        end
+
+        return false
+    end)
+
+    if success and result then
+        redeemed[code] = true
+        print("[TeaHack] Submitted:", code)
+    else
+        warn("[TeaHack] Could not submit:", code)
+    end
+end
+
+for _, code in ipairs(Codes) do
+    if not running then break end
+
+    redeemCode(code)
+    task.wait(1)
+end
+
+print("[TeaHack] Code redemption scan complete.")
